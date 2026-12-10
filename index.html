@@ -312,8 +312,8 @@ const DATOS = {"aves":[{"c":"Ñandú","s":"Rhea americana","k":"grerhe1","t":32.
         <i data-t="${esc(a.s)}">${esc(a.s)}</i>
         ${a.cr.length ? `<small class="credito" title="${esc(a.cr.join(" | "))}">📷 © ${esc(autores(a.cr))}</small>` : ""}
         <div class="ave-pie">
-          <a class="ebird" href="https://ebird.org/argentina/species/${esc(a.k)}" rel="noopener" aria-label="${esc(a.c)} en eBird">eBird</a>
-          <a href="https://birdsoftheworld.org/bow/species/${esc(a.k)}/cur/introduction" rel="noopener" aria-label="${esc(a.c)} en Birds of the World">BoW</a>
+          <a class="ebird" href="https://ebird.org/species/${esc(a.k)}/AR" rel="noopener" aria-label="${esc(a.c)} en eBird">eBird</a>
+          <a href="https://birdsoftheworld.org/bow/species/${esc(a.k)}" rel="noopener" aria-label="${esc(a.c)} en Birds of the World">BoW</a>
         </div>
       </div>
     </article>`;
