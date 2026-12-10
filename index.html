@@ -142,6 +142,8 @@ header p{margin:0 auto;max-width:30ch;color:var(--tinta-2);font-size:15px}
 .mosaico{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:2px 0 14px}
 #p-aves .cuerpo{container-type:inline-size}
 @container (min-width:470px){.mosaico{grid-template-columns:repeat(3,1fr)}}
+@container (min-width:680px){.mosaico{grid-template-columns:repeat(4,1fr)}}
+@container (min-width:900px){.mosaico{grid-template-columns:repeat(5,1fr)}}
 .ave{display:flex;flex-direction:column;background:var(--blanco);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
 .ave-foto{position:relative;display:block;aspect-ratio:1;background:var(--verde);color:var(--blanco)}
 .ave-foto img{width:100%;height:100%;object-fit:cover;display:block}
@@ -165,6 +167,45 @@ footer{text-align:center;padding:22px 0 40px;font-size:13px;color:var(--tinta-2)
 footer a{color:var(--verde);font-weight:700;text-decoration:none}
 footer p{margin:6px 0}
 
+/* ---------- Pantallas más grandes (tablet y PC) ---------- */
+#p-noticias .cuerpo,#p-enlaces .cuerpo{container-type:inline-size}
+@container (min-width:600px){
+  .noticias{grid-template-columns:repeat(2,1fr);gap:12px}
+  .noticias li:first-child{grid-column:1/-1}
+  .noticia{height:100%}
+  .noticia.destacada{flex-direction:row;align-items:stretch}
+  .noticia.destacada img,.noticia.destacada .sin-img{width:56%;aspect-ratio:auto;min-height:240px;flex:none}
+  .noticia.destacada .noticia-texto{padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+  .noticia.destacada strong{font-size:22px}
+  .noticia.destacada p{font-size:15px;-webkit-line-clamp:5}
+  .enlaces{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:700px){
+  .contenedor{max-width:820px;padding:0 24px}
+  header{padding-top:44px}
+  .cta{max-width:420px;margin-left:auto;margin-right:auto}
+  .seccion{margin:18px 0}
+  .cabecera{padding:20px 22px}
+  .cuerpo{padding:0 22px 22px}
+  .titulos strong{font-size:20px}
+  .buscador input{max-width:520px}
+}
+/* PC: perfil fijo a la izquierda y contenido a la derecha */
+@media (min-width:1080px){
+  body{padding:0 0 40px}
+  .contenedor{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:40px;align-items:start;padding:0 32px}
+  header{grid-column:1;grid-row:1/span 2;position:sticky;top:0;padding:48px 0 24px}
+  header img{width:190px}
+  header p{font-size:16px}
+  .redes{gap:8px}
+  .redes a{width:40px;height:40px}
+  main{grid-column:2;padding-top:30px}
+  footer{grid-column:2;text-align:left;padding-left:4px}
+  .familia-cab:hover,.ave:hover{background:var(--crema)}
+  .ave{transition:transform .15s ease,box-shadow .15s ease}
+  .ave:hover{transform:translateY(-2px);box-shadow:var(--sombra);background:var(--blanco)}
+  .noticia:hover,.enlace:hover{box-shadow:var(--sombra)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -395,7 +436,7 @@ const DATOS = {"aves":[{"c":"Ñandú","s":"Rhea americana","k":"grerhe1","t":32.
       total += n;
     });
     $("#vacio").hidden = total > 0;
-    $("#estado").textContent = q ? `${total} resultado${total === 1 ? "" : "s"}` : "Tocá una familia para ver sus aves";
+    $("#estado").textContent = q ? `${total} resultado${total === 1 ? "" : "s"}` : "Elegí una familia para ver sus aves";
     actualizarBtnTodo();
   }
   let t; input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(filtrar, 150); });
