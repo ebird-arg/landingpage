@@ -3,6 +3,9 @@
 Página del enlace de la bio de Instagram de [@ebird.arg](https://www.instagram.com/ebird.arg/).
 Se publica con GitHub Pages desde la raíz de `main`: https://ebird-arg.github.io/landingpage/
 
+En el encabezado: íconos a Instagram, Facebook, X, YouTube, el podcast en Spotify y la web de eBird Argentina
+(se editan en `fuente/plantilla.html`, lista `.redes`).
+
 Secciones (plegables, pensadas para celular). Una sección sin contenido no se muestra, y al entrar
 se abre la primera visible (o la que pida el enlace, ej. `#aves`):
 
