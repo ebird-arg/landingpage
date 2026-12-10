@@ -6,6 +6,7 @@ Se publica con GitHub Pages desde la raíz de `main`: https://ebird-arg.github.i
 Secciones (plegables, pensadas para celular):
 
 - **Links de las publicaciones**: los enlaces que se mencionan en los posts recientes. Se cargan a mano.
+- **Noticias de eBird Argentina**: posts elegidos de https://ebird.org/region/AR/posts. Se cargan a mano.
 - **#AveDeLaSemana**: directorio de las especies publicadas, agrupadas por familia en orden taxonómico de eBird,
   con buscador. Cada tarjeta lleva al post de Instagram y a las fichas de eBird y Birds of the World, con el crédito de la foto.
 
@@ -45,12 +46,18 @@ Una fila por link en `datos/enlaces.csv`:
 | `hasta` | Opcional: después de esa fecha el link se oculta solo |
 | `imagen` | Opcional: ruta a una miniatura (ej. `assets/enlaces/webinar.jpg`) |
 
+### Noticias
+
+Una fila por post en `datos/noticias.csv`: `fecha` (AAAA-MM-DD, opcional), `titulo`, `resumen` (una o dos líneas),
+`url` (el post en ebird.org) e `imagen` (opcional, 960×540, ej. `assets/noticias/equipo.jpg`).
+Se muestran en el orden del archivo y la primera va en grande; abajo siempre hay un botón a todas las noticias.
+
 ## Estructura
 
 ```
 index.html                  generado (lo que publica GitHub Pages)
 assets/                     logo y fotos de las tarjetas (assets/aves/<código>.jpg)
-datos/                      aves-de-la-semana.csv y enlaces.csv
+datos/                      aves-de-la-semana.csv, enlaces.csv y noticias.csv
 fuente/plantilla.html       HTML, CSS y JS de la página
 scripts/landing.py          generador
 ```

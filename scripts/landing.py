@@ -5,6 +5,8 @@ Fuentes (editables a mano):
   datos/aves-de-la-semana.csv   numero, nombre_cientifico, fecha, instagram, credito, serie
   datos/enlaces.csv             fecha, etiqueta, titulo, descripcion, url, boton, publicacion, hasta, imagen
                                 (los links que se mencionan en las publicaciones)
+  datos/noticias.csv            fecha, titulo, resumen, url, imagen
+                                (posts de la sección de noticias, https://ebird.org/region/AR/posts)
   assets/aves/<código>.jpg      foto de la tarjeta: 480x480, con el código de eBird (ej. suifly1.jpg)
   fuente/plantilla.html         HTML/CSS/JS de la página (el marcador /*__DATOS__*/ se reemplaza)
 
@@ -14,6 +16,9 @@ Salida: index.html en la raíz del repo. GitHub Pages publica la rama main desde
 Links: se ordenan por fecha (más nuevo primero). `hasta` (AAAA-MM-DD, opcional) los oculta solos
 después de esa fecha. `imagen` es opcional (ej. assets/enlaces/webinar.jpg). `boton` es el texto de
 la llamada a la acción (por defecto "Abrir"); `publicacion`, el post de Instagram que lo menciona.
+
+Noticias: se muestran en el orden del archivo; la primera va en grande. `fecha` (AAAA-MM-DD) e
+`imagen` (ej. assets/noticias/equipo.jpg, 960x540) son opcionales.
 
 Directorio: solo las especies con enlace en `instagram`, agrupadas por familia en orden taxonómico
 de eBird. La taxonomía (locale es_AR) se descarga de la API de eBird y se guarda en .cache/.
@@ -37,11 +42,13 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 AVES = RAIZ / "datos" / "aves-de-la-semana.csv"
 ENLACES = RAIZ / "datos" / "enlaces.csv"
+NOTICIAS = RAIZ / "datos" / "noticias.csv"
 PLANTILLA = RAIZ / "fuente" / "plantilla.html"
 SALIDA = RAIZ / "index.html"
 CACHE = RAIZ / ".cache" / "taxonomia_es_AR.json"
 URL_TAXONOMIA = "https://api.ebird.org/v2/ref/taxonomy/ebird?fmt=json&locale=es_AR&cat=species"
 CAMPOS_AVES = ["numero", "nombre_cientifico", "fecha", "instagram", "credito", "serie"]
+CAMPOS_NOTICIAS = ["fecha", "titulo", "resumen", "url", "imagen"]
 CAMPOS_ENLACES = ["fecha", "etiqueta", "titulo", "descripcion", "url", "boton", "publicacion", "hasta", "imagen"]
 
 FAMILIAS = {
@@ -151,7 +158,17 @@ def construir():
         enlaces.append(r)
     enlaces.sort(key=lambda r: r["fecha"], reverse=True)
 
-    datos = {"aves": aves, "enlaces": enlaces, "generado": date.today().isoformat()}
+    noticias = []
+    for i, r in enumerate(leer_csv(NOTICIAS), start=2):
+        r = {k: (r.get(k) or "").strip() for k in CAMPOS_NOTICIAS}
+        if not (r["titulo"] and r["url"]):
+            avisos.append(f"noticias.csv fila {i}: falta titulo o url")
+            continue
+        if r["imagen"] and not (RAIZ / r["imagen"]).exists():
+            avisos.append(f"noticias.csv fila {i}: no existe {r['imagen']}")
+        noticias.append(r)
+
+    datos = {"aves": aves, "enlaces": enlaces, "noticias": noticias, "generado": date.today().isoformat()}
     html = PLANTILLA.read_text(encoding="utf-8")
     if "/*__DATOS__*/" not in html:
         sys.exit("La plantilla no tiene el marcador /*__DATOS__*/")
@@ -163,7 +180,7 @@ def construir():
     con_foto = sum(1 for a in aves if a["img"])
     vigentes = sum(1 for e in enlaces if not e["hasta"] or e["hasta"] >= date.today().isoformat())
     print(f"index.html: {len(aves)} especies publicadas ({con_foto} con foto), "
-          f"{len(enlaces)} links ({vigentes} vigentes hoy)")
+          f"{len(enlaces)} links ({vigentes} vigentes hoy), {len(noticias)} noticias")
     for n in notas:
         print("nota:", n)
     for a in avisos:
