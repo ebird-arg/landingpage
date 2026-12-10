@@ -76,7 +76,6 @@ header p{margin:0 auto;max-width:30ch;color:var(--tinta-2);font-size:15px}
 .boton svg{width:15px;height:15px}
 .ref{position:relative;z-index:1;font-size:12.5px;color:var(--tinta-2);text-decoration:underline;text-underline-offset:2px;
   padding:6px 0 6px 6px}
-.nada{margin:0;padding:6px 2px 4px;color:var(--tinta-2);font-size:14.5px;text-align:center}
 
 /* Noticias de eBird Argentina */
 .noticias{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -182,15 +181,14 @@ footer p{margin:6px 0}
   </header>
 
   <main>
-    <section class="seccion abierto" id="enlaces">
-      <h2><button class="cabecera" aria-expanded="true" aria-controls="p-enlaces">
+    <section class="seccion" id="enlaces">
+      <h2><button class="cabecera" aria-expanded="false" aria-controls="p-enlaces">
         <span class="icono naranja"><svg aria-hidden="true"><use href="#i-enlace"/></svg></span>
         <span class="titulos"><strong>Links de las publicaciones</strong><span>Lo que mencionamos en los últimos posts</span></span>
         <span class="chevron"><svg aria-hidden="true"><use href="#i-chevron"/></svg></span>
       </button></h2>
       <div class="plegable" id="p-enlaces"><div><div class="cuerpo">
         <ul class="enlaces" id="lista-enlaces"></ul>
-        <p class="nada" id="sin-enlaces" hidden>Muy pronto vas a encontrar acá los links de nuestras publicaciones.</p>
       </div></div></div>
     </section>
 
@@ -202,7 +200,6 @@ footer p{margin:6px 0}
       </button></h2>
       <div class="plegable" id="p-noticias"><div><div class="cuerpo">
         <ul class="noticias" id="lista-noticias"></ul>
-        <p class="nada" id="sin-noticias" hidden>Muy pronto vas a encontrar acá nuestras noticias.</p>
         <a class="todas" href="https://ebird.org/region/AR/posts" rel="noopener">Ver todas las noticias en eBird
           <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
       </div></div></div>
@@ -258,13 +255,13 @@ footer p{margin:6px 0}
     s.querySelector(".cabecera").addEventListener("click", () => alternar(s)));
   function abrirDesdeHash() {
     const s = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (s && s.classList.contains("seccion")) { alternar(s, true); setTimeout(() => s.scrollIntoView({block: "start"}), 50); }
+    if (s && s.classList.contains("seccion") && !s.hidden) { alternar(s, true); setTimeout(() => s.scrollIntoView({block: "start"}), 50); }
   }
   addEventListener("hashchange", abrirDesdeHash);
 
   /* ---- Links de las publicaciones (cargados a mano) ---- */
   const enlaces = DATOS.enlaces.filter(e => !e.hasta || e.hasta >= hoy);
-  $("#sin-enlaces").hidden = enlaces.length > 0;
+  $("#enlaces").hidden = enlaces.length === 0;  // sin links vigentes, la sección no se muestra
   $("#lista-enlaces").innerHTML = enlaces.map(e => `
     <li class="enlace">
       ${e.imagen ? `<img src="${esc(e.imagen)}" alt="" loading="lazy">` : ""}
@@ -281,7 +278,7 @@ footer p{margin:6px 0}
 
   /* ---- Noticias de eBird Argentina (cargadas a mano) ---- */
   const fechaLarga = f => { const [a, m, d] = f.split("-"); return `${+d} de ${MESES_L[m - 1]} de ${a}`; };
-  $("#sin-noticias").hidden = DATOS.noticias.length > 0;
+  $("#noticias").hidden = DATOS.noticias.length === 0;
   $("#lista-noticias").innerHTML = DATOS.noticias.map((n, i) => `
     <li><a class="noticia${i === 0 ? " destacada" : ""}" href="${esc(n.url)}" rel="noopener">
       ${n.imagen ? `<img src="${esc(n.imagen)}" alt="" loading="lazy">` : `<span class="sin-img">${icono("noticias")}</span>`}
@@ -300,6 +297,7 @@ footer p{margin:6px 0}
     if (!f || f.f !== a.f) familias.push(f = {f: a.f, fe: a.fe, aves: []});
     f.aves.push(a);
   }
+  $("#aves").hidden = aves.length === 0;
   $("#aves-sub").textContent = `${aves.length} especies en ${familias.length} familias`;
 
   const autores = cr => cr.map(c => c.replace(/\s*ML\s?\d+$/, "")).join(" · ");
@@ -385,6 +383,10 @@ footer p{margin:6px 0}
 
   const [ga, gm, gd] = DATOS.generado.split("-");
   $("#actualizado").textContent = `Actualizado el ${+gd} de ${MESES_L[gm - 1]} de ${ga}`;
+  /* Abre la primera sección visible, salvo que el enlace pida otra (#noticias, #aves…) */
+  const visibles = [...document.querySelectorAll(".seccion")].filter(s => !s.hidden);
+  const pedida = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (visibles.length && !(pedida && visibles.includes(pedida))) alternar(visibles[0], true);
   abrirDesdeHash();
 })();
 </script>

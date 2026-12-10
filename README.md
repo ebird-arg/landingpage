@@ -3,9 +3,11 @@
 Página del enlace de la bio de Instagram de [@ebird.arg](https://www.instagram.com/ebird.arg/).
 Se publica con GitHub Pages desde la raíz de `main`: https://ebird-arg.github.io/landingpage/
 
-Secciones (plegables, pensadas para celular):
+Secciones (plegables, pensadas para celular). Una sección sin contenido no se muestra, y al entrar
+se abre la primera visible (o la que pida el enlace, ej. `#aves`):
 
-- **Links de las publicaciones**: los enlaces que se mencionan en los posts recientes. Se cargan a mano.
+- **Links de las publicaciones**: los enlaces que se mencionan en los posts recientes. Se cargan a mano;
+  si no hay ninguno vigente, la sección se oculta.
 - **Noticias de eBird Argentina**: posts elegidos de https://ebird.org/region/AR/posts. Se cargan a mano.
 - **#AveDeLaSemana**: directorio de las especies publicadas, agrupadas por familia en orden taxonómico de eBird,
   con buscador. Cada tarjeta lleva al post de Instagram y a las fichas de eBird y Birds of the World, con el crédito de la foto.
